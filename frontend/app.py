@@ -1,6 +1,7 @@
 import streamlit as st
 import pickle
 import numpy as np
+import os
 
 # ----------------------------
 # Page Configuration
@@ -32,9 +33,13 @@ st.markdown("""
 
 # ----------------------------
 # Load Model & Encoders
-# ----------------------------
-model = pickle.load(open("../backend/model.pkl", "rb"))
-encoders = pickle.load(open("../backend/encoders.pkl", "rb"))
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+model_path = os.path.join(BASE_DIR, "..", "backend", "model.pkl")
+encoders_path = os.path.join(BASE_DIR, "..", "backend", "encoders.pkl")
+
+model = pickle.load(open(model_path, "rb"))
+encoders = pickle.load(open(encoders_path, "rb"))
 
 # ----------------------------
 # Title Section
